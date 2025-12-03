@@ -22,7 +22,7 @@ list_node_t *cons(char head_c, int head_freq, list_node_t *tail) {
 
 struct list_items {
   char c;
-  int freq;  
+  int freq;
   list_node_t *list;
 };
 typedef struct list_items list_items_t;
@@ -32,14 +32,14 @@ list_items_t *pop(list_node_t *list) {
     return NULL;
   } else {
     char c = list->c;
-    int freq = list->freq;    
+    int freq = list->freq;
     list_node_t *tail = list->next;
     free(list);
     list_items_t *items = malloc(sizeof(list_items_t));
     items->c = c;
-    items->freq = freq;    
+    items->freq = freq;
     items->list = tail;
-    
+
     return items;
   }
 }
@@ -76,6 +76,9 @@ int main() {
     list = cons(c, freq, list);
   }
   list = reverse(list);
+  if (buffer != NULL) {
+    free(buffer);
+  }
 
   int counter = 50;
   size_t num_zeros = 0;
@@ -91,12 +94,16 @@ int main() {
     switch (c) {
     case 'L':
       new_counter = (counter - freq + (freq / 100 + 1) * 100) % 100;
-      num_zeros += (freq / 100) + (new_counter != 0 && counter != 0 && new_counter > counter ? 1 : 0);
+      num_zeros +=
+          (freq / 100) +
+          (new_counter != 0 && counter != 0 && new_counter > counter ? 1 : 0);
       counter = new_counter;
       break;
     case 'R':
       new_counter = (counter + freq) % 100;
-      num_zeros += (freq / 100) + (new_counter != 0 && counter != 0 && new_counter < counter ? 1 : 0);
+      num_zeros +=
+          (freq / 100) +
+          (new_counter != 0 && counter != 0 && new_counter < counter ? 1 : 0);
       counter = new_counter;
       break;
     default:
@@ -104,11 +111,14 @@ int main() {
       exit(1);
     }
 
-    if (counter == 0) { num_zeros++; }
+    if (counter == 0) {
+      num_zeros++;
+    }
 
     items = new_items;
   }
 
+  fclose(file);
   printf("%lu\n", num_zeros);
 
   return 0;
