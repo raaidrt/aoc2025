@@ -8,7 +8,7 @@ void free_input_file(input_file_t file) {
     free(file.lines[i]);
   }
   free((void *)file.lines);
-  free((void *)file.line_length);  
+  free((void *)file.line_length);
 }
 
 struct element_line {
@@ -36,6 +36,7 @@ input_file_t parse_input_file(char *restrict input_file_path) {
     line->line_length = until;
     list = list_cons(line, list);
   }
+  fclose(file);
   free(buffer);
   list = list_reverse(list);
 
@@ -46,7 +47,7 @@ input_file_t parse_input_file(char *restrict input_file_path) {
 
   void *element;
   list_node_t *popped_list;
-  size_t i = 0;  
+  size_t i = 0;
   while (list_pop(list, &element, &popped_list) != LIST_EMPTY) {
     list = popped_list;
     element_line_t *element_line = element;
