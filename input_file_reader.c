@@ -36,6 +36,7 @@ input_file_t parse_input_file(char *restrict input_file_path) {
     line->line_length = until;
     list = list_cons(line, list);
   }
+  fclose(file);
   free(buffer);
   list = list_reverse(list);
 
