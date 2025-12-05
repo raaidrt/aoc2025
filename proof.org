@@ -9,7 +9,7 @@ $s_{i_j} = \max_{k \in \{i_{j - 1}, ..., n - k + j\}} \{s_k\}$
 
 *** Proof:
 Suppose that for some $j \in [k]$, there was some $i_j$ such that
-$s_{i_j} \neq \max_{k \in \{i_{j - 1}, ..., n - k + j\}} \{s_k\}$.
+$s_{i_j} \neq \max_{k \in \{i_{j - 1} + 1, ..., n - k + j\}} \{s_k\}$.
 
 Let's say that $c_{\mathsf{opt}} = \max_{k \in \{i_{j - 1}, ..., n - k + j\}}$. 
 
