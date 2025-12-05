@@ -1,0 +1,20 @@
+* Day 3b Advent of Code Solution Proof
+** Mathematical Problem
+Given a string $s \in \{1, ..., 9\}^*$, and an integer $k \leq |s|$, find the
+lexically largest $s_{i_1}s_{i_2}...s_{i_k}$ where $j < k \Rightarrow i_j < i_k$. 
+
+** Solution
+Goal: Given that $s_{\mathsf{opt}} = s_{i_1}s_{i_2}...s_{i_k}$, we have that for all $j \in [k]$,
+$s_{i_j} = \max_{k \in \{i_{j - 1}, ..., n - k + j\}} \{s_k\}$
+
+*** Proof:
+Suppose that for some $j \in [k]$, there was some $i_j$ such that
+$s_{i_j} \neq \max_{k \in \{i_{j - 1}, ..., n - k + j\}} \{s_k\}$.
+
+Let's say that $c_{\mathsf{opt}} = \max_{k \in \{i_{j - 1}, ..., n - k + j\}}$. 
+
+Then, note that   $s_{i_1}s_{i_2} \cdots s_{i_{j - 1}}s_{i_j}\cdots < s_{i_1}s_{i_2}\cdots s_{i_{j - 1}}c_{\mathsf{opt}} \cdots$, given
+that they are both strings of the same length $k$. Note that
+even after we select $c_{\mathsf{opt}}$, we have $n - k + j$ characters
+left in $s$ to play with, hence we are able to construct the rightmost string. 
+
