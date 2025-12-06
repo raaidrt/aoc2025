@@ -1,7 +1,7 @@
 [
   {
     "directory": "/Users/raaid/aoc2025",
-    "command": "clang -Wall -Wextra -std=c11 -o main main.c",
+    "command": "clang -Wall -Wextra -std=c11 -o main main.c input_file_reader.c list.c",
     "file": "main.c"
   }
 ]
